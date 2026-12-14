@@ -1,0 +1,1978 @@
+/* ========================================================
+   WEDDING INVITATION: LIGHT BLUE & METALLIC GOLD LUXURY THEME
+   ======================================================== */
+
+:root {
+  /* Warm Linen Canvas & Dusty Blue Palette (Matches reference photo) */
+  --canvas-linen: #ede7de;
+  --canvas-dark: #ded6cb;
+  --charcoal-ink: #222b32;
+  --slate-subtle: #4a545e;
+
+  --sky-pale: #f4f8fb;
+  --sky-light: #e4eef6;
+  --powder-blue: #c4d7e6;
+  --dusty-blue: #93b0c8;
+  --envelope-base: #8fa7bc;
+  --envelope-mid: #9ab4c9;
+  --envelope-dark: #7b94a9;
+  --envelope-shadow: rgba(35, 52, 70, 0.25);
+  --paper-ivory: #fdfdf9;
+  --navy-slate: #1a2936;
+
+  /* Pearl Ivory Wax Seal */
+  --seal-ivory-light: #ffffff;
+  --seal-ivory-mid: #f3efe8;
+  --seal-ivory-dark: #ded8cd;
+  --seal-emboss: #686259;
+
+  /* Metallic Gold Foil Gradients & Shadows */
+  --gold-primary: #d4af37;
+  --gold-light: #fff8c4;
+  --gold-mid: #e5be5a;
+  --gold-dark: #9c6e17;
+  --gold-foil: linear-gradient(
+    135deg,
+    #b88728 0%,
+    #fdf3a9 25%,
+    #d4af37 50%,
+    #fef1a7 75%,
+    #996715 100%
+  );
+  --gold-foil-hover: linear-gradient(
+    135deg,
+    #cf9e38 0%,
+    #ffffff 25%,
+    #e8c557 50%,
+    #ffffff 75%,
+    #b3811e 100%
+  );
+  --gold-shadow: 0 4px 15px rgba(185, 139, 44, 0.35);
+
+  /* Dimensional Specs */
+  --envelope-width: 520px;
+  --envelope-height: 340px;
+  --card-width: 480px;
+
+  /* Smooth Animation Curve */
+  --ease-spring: cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  background-color: #ede7de;
+  background-image: 
+    radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.65) 0%, rgba(237, 231, 222, 0.75) 45%, rgba(206, 198, 185, 0.95) 100%),
+    repeating-linear-gradient(0deg, rgba(70, 55, 40, 0.02) 0px, rgba(70, 55, 40, 0.02) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(70, 55, 40, 0.02) 0px, rgba(70, 55, 40, 0.02) 1px, transparent 1px, transparent 3px);
+  color: var(--charcoal-ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-x: hidden;
+  position: relative;
+  perspective: 1200px;
+}
+
+/* ========================================================
+   FULLSCREEN RESPONSIVE COUPLE BACKGROUND (Fits Any Device)
+   ======================================================== */
+
+.scene-bg-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%; /* Perfectly centers the couple on phones, tablets & desktops */
+  filter: saturate(0.92) contrast(1.02);
+  transform: scale(1.03);
+  transition: transform 0.8s ease, filter 0.8s ease;
+}
+
+.scene-bg-overlay {
+  position: absolute;
+  inset: 0;
+  /* Multi-layered soft vignette and warm linen wash for readability */
+  background: 
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.45) 0%, rgba(237, 231, 222, 0.68) 45%, rgba(206, 197, 184, 0.92) 100%),
+    linear-gradient(180deg, rgba(237, 231, 222, 0.55) 0%, rgba(237, 231, 222, 0.82) 100%),
+    repeating-linear-gradient(0deg, rgba(70, 55, 40, 0.015) 0px, rgba(70, 55, 40, 0.015) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(70, 55, 40, 0.015) 0px, rgba(70, 55, 40, 0.015) 1px, transparent 1px, transparent 3px);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+}
+
+/* Background Particle Canvases */
+#ambient-canvas,
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+#ambient-canvas {
+  z-index: 1;
+}
+
+#confetti-canvas {
+  z-index: 500;
+}
+
+/* Hidden Background YouTube Audio Mount (kept non-occluded for browser audio policy) */
+.yt-music-player-wrap {
+  position: fixed;
+  bottom: 8px;
+  right: 8px;
+  width: 220px;
+  height: 140px;
+  opacity: 0.01;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Music / Sound Toggle Pill */
+.sound-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 300;
+  height: 44px;
+  padding: 4px 14px 4px 5px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #2c3844;
+  box-shadow: 0 4px 16px rgba(45, 60, 75, 0.12);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sound-toggle:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  color: #161d24;
+  border-color: var(--gold-mid);
+  box-shadow: 0 6px 20px rgba(45, 60, 75, 0.18);
+}
+
+.sound-icon-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gold-foil);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(185, 139, 44, 0.32);
+  transition: transform 0.3s ease;
+}
+
+.sound-toggle.is-playing .sound-icon-ring {
+  animation: musicDiscSpin 5s linear infinite;
+}
+
+.sound-toggle.needs-interaction {
+  animation: musicPillPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes musicPillPulse {
+  0%, 100% {
+    box-shadow: 0 4px 16px rgba(45, 60, 75, 0.12);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.45);
+  }
+}
+
+.sound-toggle.is-muted .sound-icon-ring {
+  background: linear-gradient(135deg, #98a6b3 0%, #748494 100%);
+  box-shadow: none;
+}
+
+@keyframes musicDiscSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.sound-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.sound-song-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--navy-slate);
+  white-space: nowrap;
+}
+
+.sound-song-artist {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--gold-dark);
+  white-space: nowrap;
+}
+
+.sound-tooltip {
+  position: absolute;
+  bottom: -28px;
+  right: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--navy-slate);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.sound-toggle:hover .sound-tooltip {
+  opacity: 1;
+}
+
+/* Main Container Scene */
+.scene-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 8px 50px;
+  position: relative;
+  z-index: 10;
+  transition: padding 0.8s ease;
+}
+
+
+/* When open, allow natural top spacing */
+.scene-container.is-open {
+  justify-content: flex-start;
+  padding-top: 50px;
+}
+
+/* Stage: Holds Envelope and Card */
+.stage {
+  position: relative;
+  width: var(--envelope-width);
+  min-height: var(--envelope-height);
+  margin: auto;
+  perspective: 1400px;
+  transition: min-height 0.8s var(--ease-spring), width 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ========================================================
+   EDITORIAL LANDING HEADER (Above envelope, matches photo)
+   ======================================================== */
+
+.landing-header {
+  text-align: center;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 15;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.landing-pretitle {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.84rem;
+  letter-spacing: 5px;
+  color: #2f3b46;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+.landing-names {
+  font-family: 'Alex Brush', 'Great Vibes', cursive;
+  font-size: 4.5rem;
+  font-weight: 400;
+  color: #1a2228;
+  line-height: 1.12;
+  margin: 0;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 2px 10px rgba(70, 50, 30, 0.12);
+}
+
+.scene-container.is-open .landing-header {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-24px);
+}
+
+/* ========================================================
+   EDITORIAL LANDING FOOTER ("CLICK TO OPEN" below envelope)
+   ======================================================== */
+
+.landing-footer {
+  text-align: center;
+  margin-top: 16px;
+  position: relative;
+  z-index: 15;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.click-to-open-btn {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 0.84rem;
+  letter-spacing: 4.5px;
+  color: #2b3742;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 8px 24px;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  outline: none;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 16px rgba(45, 60, 75, 0.1);
+}
+
+.click-to-open-btn:hover {
+  background: #ffffff;
+  color: #11171d;
+  letter-spacing: 5.5px;
+  box-shadow: 0 6px 22px rgba(45, 60, 75, 0.18);
+  transform: translateY(-1px);
+}
+
+.scene-container.is-open .landing-footer {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px);
+}
+
+/* ========================================================
+   BOTANICAL FLORAL SPRAYS (Framing the Envelope)
+   ======================================================== */
+
+.floral-spray {
+  position: absolute;
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.floral-spray-left {
+  left: -76px;
+  top: 15px;
+  width: 170px;
+  height: 270px;
+  z-index: 2; /* Sits naturally behind the envelope left flap */
+}
+
+.floral-spray-right {
+  right: -82px;
+  top: -46px;
+  width: 220px;
+  height: 380px;
+  z-index: 11; /* Cascades lushly over the envelope front-right */
+}
+
+.scene-container.is-open .floral-spray-left {
+  transform: translateX(-20px);
+  opacity: 0.85;
+}
+
+.scene-container.is-open .floral-spray-right {
+  transform: translateX(20px);
+  opacity: 0.85;
+}
+
+/* Envelope Container */
+.envelope-wrapper {
+  position: relative;
+  width: 100%;
+  height: var(--envelope-height);
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--ease-spring);
+}
+
+/* When opened, envelope lowers slightly to frame the card */
+.envelope-wrapper.is-open {
+  transform: translateY(220px);
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--envelope-base);
+  border-radius: 6px;
+  box-shadow: 0 25px 50px -10px var(--envelope-shadow),
+              0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+  cursor: pointer;
+}
+
+/* Inside Back Wall of Envelope (Custom Photo Liner) */
+.envelope-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.envelope-liner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: brightness(0.92) contrast(1.05);
+}
+
+.envelope-liner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(143, 167, 188, 0.15) 0%, rgba(85, 115, 140, 0.4) 100%);
+  pointer-events: none;
+}
+
+.inner-foil-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(rgba(253, 239, 158, 0.22) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+  opacity: 0.8;
+}
+
+/* ========================================================
+   FRONT POCKET OF ENVELOPE (Vector Polygon Flaps)
+   ======================================================== */
+
+.envelope-pocket-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 58%;
+  height: 100%;
+  background: linear-gradient(90deg, #8fa7bc 0%, #829cb2 100%);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  z-index: 4;
+  border-bottom-left-radius: 6px;
+  pointer-events: none;
+}
+
+.envelope-pocket-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  background: linear-gradient(-90deg, #8fa7bc 0%, #829cb2 100%);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  z-index: 4;
+  border-bottom-right-radius: 6px;
+  pointer-events: none;
+}
+
+.envelope-pocket-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  background: linear-gradient(0deg, #9bb4c9 0%, #8ba4b9 100%);
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);
+  z-index: 5;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  filter: drop-shadow(0 -4px 10px rgba(28, 48, 66, 0.15));
+  pointer-events: none;
+}
+
+/* ========================================================
+   TOP 3D ROTATING FLAP
+   ======================================================== */
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(180deg, #a4bed3 0%, #90acbf 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.85s var(--ease-spring), z-index 0.3s;
+  z-index: 8;
+  filter: drop-shadow(0 6px 14px rgba(35, 52, 70, 0.22));
+}
+
+.flap-foil-trim {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Flap Opens 180° Backwards */
+.envelope-wrapper.is-open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 2; /* Drops behind card when flap unfolds */
+  transition: transform 0.85s var(--ease-spring), z-index 0.4s 0.35s;
+}
+
+/* ========================================================
+   PEARL IVORY WAX SEAL STAMP (Matches reference photo)
+   ======================================================== */
+
+.wax-seal {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 78px;
+  height: 78px;
+  z-index: 12;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+  user-select: none;
+}
+
+.wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.wax-seal-outer {
+  width: 100%;
+  height: 100%;
+  border-radius: 49% 51% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f4f0e8 50%, #ded7cb 100%);
+  box-shadow: 0 10px 24px rgba(35, 50, 65, 0.22),
+              0 2px 6px rgba(0, 0, 0, 0.1),
+              0 0 0 2px rgba(255, 255, 255, 0.6) inset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d5cec2;
+}
+
+.wax-seal-inner {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid rgba(185, 175, 160, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 35%, #faf8f5 0%, #ebe7df 60%, #ddd7cb 100%);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08) inset;
+}
+
+.monogram-emboss {
+  font-family: 'Alex Brush', 'Great Vibes', cursive;
+  font-weight: 400;
+  font-size: 1.65rem;
+  color: #635d54;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.9), -1px -1px 0 rgba(70, 60, 50, 0.15);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  letter-spacing: 0.5px;
+}
+
+.monogram-char {
+  display: inline-block;
+  line-height: 1;
+}
+
+.monogram-amp {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #7d756b;
+  margin: 0 1px;
+}
+
+/* Pulsing Seal Glow Ring */
+.wax-seal-glow {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  animation: sealPulse 2.6s infinite cubic-bezier(0.4, 0, 0.6, 1);
+  pointer-events: none;
+}
+
+@keyframes sealPulse {
+  0% { transform: scale(0.96); opacity: 0.7; }
+  50% { transform: scale(1.12); opacity: 0; }
+  100% { transform: scale(0.96); opacity: 0.7; }
+}
+
+/* Hide seal cleanly when open */
+.envelope-wrapper.is-open .wax-seal {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: all 0.35s ease;
+}
+
+/* ========================================================
+   THE INVITATION CARD (Completely tucked in when closed)
+   ======================================================== */
+
+.invitation-card {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  width: var(--card-width);
+  background: var(--paper-ivory);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
+              0 0 0 1px rgba(212, 175, 55, 0.4);
+  z-index: 3;
+  overflow: hidden;
+  cursor: default;
+
+  /* Tucked State: strictly clipped inside envelope, zero overflow below! */
+  height: calc(var(--envelope-height) - 20px);
+  max-height: calc(var(--envelope-height) - 20px);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: transform 0.9s var(--ease-spring),
+              opacity 0.4s ease,
+              max-height 0.8s ease,
+              box-shadow 0.6s ease;
+}
+
+/* When Envelope Opens: Slides out, expands, elevates to center! */
+.envelope-wrapper.is-open .invitation-card {
+  opacity: 1;
+  pointer-events: auto;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  z-index: 40;
+  transform: translateY(-290px);
+  box-shadow: 0 25px 60px rgba(22, 40, 58, 0.32),
+              0 0 0 1px rgba(212, 175, 55, 0.6);
+  transition: transform 1.1s 0.35s var(--ease-spring),
+              opacity 0.4s 0.25s ease,
+              box-shadow 0.6s 0.5s ease;
+}
+
+/* Card Metallic Ornaments & Borders */
+.card-border-ornament {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+.card-border-ornament::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1.5px solid rgba(212, 175, 55, 0.75);
+}
+
+/* Corner Filigrees */
+.corner-ornament {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--gold-primary);
+  border-style: solid;
+}
+
+.corner-ornament.top-left {
+  top: 8px;
+  left: 8px;
+  border-width: 2px 0 0 2px;
+}
+
+.corner-ornament.top-right {
+  top: 8px;
+  right: 8px;
+  border-width: 2px 2px 0 0;
+}
+
+.corner-ornament.bottom-left {
+  bottom: 8px;
+  left: 8px;
+  border-width: 0 0 2px 2px;
+}
+
+.corner-ornament.bottom-right {
+  bottom: 8px;
+  right: 8px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Metallic Card Specular Glare / Sheen */
+.card-glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: 6px;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 245, 190, 0.1) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 10;
+}
+
+.envelope-wrapper.is-open .invitation-card:hover .card-glare {
+  opacity: 1;
+}
+
+/* Card Inner Content */
+.card-inner {
+  position: relative;
+  z-index: 2;
+  padding: 30px 20px 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Crest Monogram */
+.crest-container {
+  margin-bottom: 12px;
+}
+
+.crest-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  position: relative;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+}
+
+.crest-ring::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px dashed var(--gold-dark);
+}
+
+.crest-monogram {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--gold-dark);
+}
+
+/* Framed Couple Portrait inside Card */
+.card-portrait-wrapper {
+  margin: 6px auto 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.card-portrait-ring {
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--gold-foil);
+  box-shadow: 0 6px 18px rgba(185, 139, 44, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.card-portrait-ring::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-portrait-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  border: 2px solid #ffffff;
+}
+
+/* Scripture Verse */
+.scripture-box {
+  max-width: 400px;
+  margin: 0 auto 14px;
+  padding: 8px 14px;
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  position: relative;
+}
+
+.scripture-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--navy-slate);
+  letter-spacing: 0.3px;
+}
+
+.scripture-cite {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.invite-header {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 4px;
+  color: var(--slate-subtle);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+/* Shimmering Metallic Gold Couple Names */
+.couple-names {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  font-size: 3.6rem;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.couple-names .first-name {
+  display: inline-block;
+  background: linear-gradient(
+    120deg,
+    #b88728 0%,
+    #fef0a0 25%,
+    #d4af37 45%,
+    #fff9e2 52%,
+    #d4af37 60%,
+    #fcf1a7 80%,
+    #996715 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(185, 139, 44, 0.3));
+  animation: goldShimmer 6s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.couple-names .first-name:hover {
+  transform: scale(1.02);
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.couple-names .ampersand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-style: italic;
+  color: var(--gold-dark);
+  margin: -6px 0;
+}
+
+/* Subtext */
+.invite-subtext {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.98rem;
+  letter-spacing: 2.2px;
+  line-height: 1.7;
+  color: var(--navy-slate);
+  margin-bottom: 18px;
+  font-style: italic;
+  max-width: 380px;
+}
+
+/* Date Badge */
+.event-date-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 18px;
+  gap: 12px;
+}
+
+.badge-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+}
+
+.badge-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.badge-day {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--slate-subtle);
+  font-weight: 500;
+}
+
+.badge-full-date {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--navy-slate);
+  margin: 2px 0;
+}
+
+.badge-time {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  color: var(--gold-dark);
+}
+
+/* Venue Information */
+.venue-info {
+  margin-bottom: 20px;
+}
+
+.venue-tag {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.venue-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  letter-spacing: 2.5px;
+  font-weight: 600;
+  color: var(--navy-slate);
+  margin-bottom: 4px;
+}
+
+.venue-address {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--slate-subtle);
+  font-style: italic;
+}
+
+/* ========================================================
+   COUNTDOWN TIMER
+   ======================================================== */
+
+.countdown-wrapper {
+  background: rgba(228, 238, 246, 0.45);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 6px;
+  padding: 10px 18px;
+  width: 100%;
+  max-width: 380px;
+  margin-bottom: 22px;
+}
+
+.countdown-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 2.5px;
+  color: var(--gold-dark);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.countdown-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.time-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+
+.time-val {
+  font-family: 'Cinzel', serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--navy-slate);
+}
+
+.time-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 1.5px;
+  color: var(--slate-subtle);
+  text-transform: uppercase;
+}
+
+.time-sep {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  color: var(--gold-mid);
+  margin-top: -6px;
+}
+
+/* ========================================================
+   ACTION BUTTONS
+   ======================================================== */
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.btn-gold {
+  background: var(--gold-foil);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(185, 139, 44, 0.35);
+}
+
+.btn-gold:hover {
+  background: var(--gold-foil-hover);
+  box-shadow: 0 6px 20px rgba(185, 139, 44, 0.55);
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--navy-slate);
+  border: 1px solid var(--dusty-blue);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold-mid);
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--gold-dark);
+  transform: translateY(-1px);
+}
+
+.btn-block {
+  width: 100%;
+  justify-content: center;
+  padding: 12px;
+}
+
+.reseal-btn {
+  background: none;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  color: var(--slate-subtle);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.reseal-btn:hover {
+  color: var(--gold-dark);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+/* ========================================================
+   ORNATE DIVIDER & WEDDING ENTOURAGE
+   ======================================================== */
+
+.ornate-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 380px;
+  margin: 22px 0 18px;
+  gap: 12px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+}
+
+.divider-icon {
+  color: var(--gold-mid);
+  font-size: 1rem;
+}
+
+.wedding-entourage {
+  width: 100%;
+  max-width: 440px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.entourage-main-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  letter-spacing: 4px;
+  font-weight: 700;
+  color: var(--navy-slate);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.entourage-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--slate-subtle);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.entourage-block {
+  background: rgba(244, 248, 251, 0.65);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 6px;
+  padding: 14px 12px 16px;
+  position: relative;
+}
+
+.entourage-heading {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  font-weight: 600;
+  color: var(--gold-dark);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.entourage-heading i {
+  font-size: 0.72rem;
+  color: var(--gold-primary);
+}
+
+.sponsors-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--slate-subtle);
+  margin-top: -6px;
+  margin-bottom: 12px;
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  text-align: center;
+}
+
+.entourage-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.role-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--navy-slate);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  padding: 3px 9px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.male-badge {
+  background: rgba(147, 176, 200, 0.18);
+  border-color: var(--dusty-blue);
+  color: #274765;
+}
+
+.female-badge {
+  background: rgba(229, 190, 90, 0.18);
+  border-color: var(--gold-mid);
+  color: #724d0c;
+}
+
+.names-list,
+.numbered-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.02rem;
+  color: var(--navy-slate);
+  line-height: 1.45;
+}
+
+.names-list li,
+.numbered-list li {
+  margin-bottom: 2px;
+  font-weight: 500;
+}
+
+.numbered-list {
+  text-align: left;
+  display: inline-block;
+}
+
+/* Honor Card (Best Man & Maid of Honor) */
+.honor-grid {
+  gap: 12px;
+}
+
+.honor-card {
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 6px;
+  padding: 12px 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.honoree-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy-slate);
+  letter-spacing: 0.5px;
+  line-height: 1.25;
+}
+
+/* Principal Sponsors List */
+.sponsors-couples {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.sponsors-couples-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.sponsors-couples-list li {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--navy-slate);
+}
+
+.sponsor-person {
+  white-space: nowrap;
+}
+
+.sponsor-amp {
+  color: var(--gold-dark);
+  font-style: italic;
+  margin: 0 2px;
+}
+
+.sponsors-grid {
+  gap: 10px;
+}
+
+.sponsors-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sponsors-list li {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--navy-slate);
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+}
+
+.sp-name {
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+/* Special Roles: Cord, Bearers, Flower Girls */
+.special-roles-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.special-role-group {
+  border-top: 1px dashed rgba(212, 175, 55, 0.3);
+  padding-top: 10px;
+}
+
+.special-role-group:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.sub-role-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.role-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--navy-slate);
+}
+
+.bearers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 4px;
+  width: 100%;
+}
+
+.bearer-item {
+  background: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 4px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.bearer-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--navy-slate);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.bearer-type {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.flower-girls-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 14px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.02rem;
+  color: var(--navy-slate);
+  font-weight: 500;
+}
+
+.flower-girl-item {
+  white-space: nowrap;
+}
+
+/* Bottom Card Note */
+.card-bottom-note {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+  width: 100%;
+}
+
+.reception-note {
+  font-family: 'Cinzel', serif;
+  font-size: 0.74rem;
+  letter-spacing: 2px;
+  color: var(--gold-dark);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.attire-tag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--slate-subtle);
+}
+
+/* ========================================================
+   MODAL DIALOG (RSVP)
+   ======================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 36, 52, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  padding: 20px;
+}
+
+.modal-backdrop.is-active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-card {
+  position: relative;
+  background: var(--paper-ivory);
+  width: 100%;
+  max-width: 440px;
+  padding: 36px 30px;
+  border-radius: 8px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  border: 1.5px solid var(--gold-mid);
+  text-align: center;
+  transform: scale(0.92) translateY(20px);
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.modal-backdrop.is-active .modal-card {
+  transform: scale(1) translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: var(--slate-subtle);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.modal-close:hover {
+  color: var(--gold-dark);
+}
+
+.modal-crest {
+  font-size: 1.8rem;
+  color: var(--gold-primary);
+  margin-bottom: 6px;
+}
+
+.modal-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  letter-spacing: 4px;
+  color: var(--navy-slate);
+  margin-bottom: 2px;
+}
+
+.modal-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--slate-subtle);
+  margin-bottom: 20px;
+}
+
+.rsvp-form {
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--navy-slate);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form-group input[type="text"],
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--powder-blue);
+  border-radius: 4px;
+  background: #ffffff;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--navy-slate);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input[type="text"]:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold-mid);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+.radio-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.radio-card input {
+  display: none;
+}
+
+.radio-visual {
+  border: 1px solid var(--powder-blue);
+  border-radius: 4px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  color: var(--slate-subtle);
+  background: #ffffff;
+}
+
+.radio-card input:checked + .radio-visual {
+  border-color: var(--gold-mid);
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--gold-dark);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2);
+}
+
+.rsvp-success-message {
+  display: none;
+  padding: 20px 10px 10px;
+}
+
+.rsvp-success-message.is-visible {
+  display: block;
+}
+
+.success-icon {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.rsvp-success-message h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.5rem;
+  color: var(--gold-dark);
+  margin-bottom: 10px;
+}
+
+.rsvp-success-message p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--navy-slate);
+  margin-bottom: 20px;
+}
+
+/* Page Footer */
+.page-footer {
+  margin-top: 50px;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--slate-subtle);
+  text-transform: uppercase;
+}
+
+/* ========================================================
+   RESPONSIVE DESIGN (Tablets & Mobile)
+   ======================================================== */
+
+/* ========================================================
+   TOAST NOTIFICATION (Link Copied)
+   ======================================================== */
+
+.toast-notification {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(26, 41, 54, 0.95);
+  color: #fff;
+  border: 1px solid var(--gold-mid);
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), var(--gold-shadow);
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s var(--ease-spring);
+  backdrop-filter: blur(8px);
+}
+
+.toast-notification i {
+  color: var(--gold-mid);
+  font-size: 0.9rem;
+}
+
+.toast-notification.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ========================================================
+   RESPONSIVE DESIGN (Tablets & Mobile)
+   ======================================================== */
+
+@media (max-width: 600px) {
+  :root {
+    --envelope-width: 92vw;
+    --envelope-height: calc(92vw * 0.65);
+    --card-width: 88vw;
+  }
+
+  .scene-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 8px 50px;
+    position: relative;
+    z-index: 10;
+    transition: padding 0.8s ease;
+  }
+
+  .envelope-wrapper.is-open {
+    transform: translateY(190px);
+  }
+
+  .envelope-wrapper.is-open .invitation-card {
+    transform: translateY(-220px);
+  }
+
+  .couple-names {
+    font-size: 2.5rem;
+  }
+
+  .card-inner {
+    padding: 28px 10px 20px;
+  }
+
+  .scripture-text {
+    font-size: 0.95rem;
+  }
+
+  .invite-subtext {
+    font-size: 0.85rem;
+    letter-spacing: 1.2px;
+  }
+
+  .badge-full-date {
+    font-size: 0.98rem;
+    letter-spacing: 1.5px;
+  }
+
+  .venue-title {
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+  }
+
+  .venue-address {
+    font-size: 0.95rem;
+  }
+
+  .countdown-wrapper {
+    padding: 8px 10px;
+  }
+
+  .time-val {
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    font-size: 0.62rem;
+    padding: 8px 12px;
+  }
+
+  .wax-seal {
+    width: 72px;
+    height: 72px;
+  }
+
+  .wax-seal-inner {
+    width: 58px;
+    height: 58px;
+  }
+
+  .entourage-main-title {
+    font-size: 1rem;
+    letter-spacing: 2.5px;
+  }
+
+  .entourage-block {
+    padding: 12px 8px 14px;
+  }
+
+  .two-col-grid {
+    gap: 8px;
+  }
+
+  .sponsors-couples-list li {
+    font-size: 0.9rem;
+  }
+
+  .sponsors-grid {
+    gap: 6px;
+  }
+
+  .sponsors-list li {
+    font-size: 0.88rem;
+  }
+
+  .bearers-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .bearer-item {
+    padding: 6px 4px;
+  }
+
+  .landing-names {
+    font-size: 3.2rem;
+  }
+
+  .landing-pretitle {
+    font-size: 0.72rem;
+    letter-spacing: 3.5px;
+  }
+
+  .floral-spray-left {
+    left: -38px;
+    width: 110px;
+    height: 180px;
+  }
+
+  .floral-spray-right {
+    right: -42px;
+    width: 130px;
+    height: 240px;
+  }
+
+  .sound-toggle {
+    top: 14px;
+    right: 12px;
+    height: 38px;
+    padding: 3px 11px 3px 4px;
+    gap: 7px;
+  }
+
+  .sound-icon-ring {
+    width: 30px;
+    height: 30px;
+    font-size: 0.78rem;
+  }
+
+  .sound-song-title {
+    font-size: 0.58rem;
+  }
+
+  .sound-song-artist {
+    font-size: 0.7rem;
+  }
+
+  .click-to-open-btn {
+    font-size: 0.74rem;
+    letter-spacing: 3.5px;
+  }
+}
+
